@@ -41,6 +41,7 @@ ignore = [
     "RUF001",  # ambiguous char in Cyrillic text
     "TRY003",  # exception message outside class
     "SLF001",  # private member access in tests
+    "TC002",   # third-party import in TYPE_CHECKING (aiogram needs runtime)
 ]
 
 [tool.ruff.format]
