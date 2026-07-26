@@ -38,6 +38,7 @@ ignore = [
     "ANN",  # annotation style
     "EM101", "EM102",  # string literals in raises
     "S101",  # asserts in tests
+    "RUF001",  # ambiguous char in Cyrillic text
 ]
 
 [tool.ruff.format]
