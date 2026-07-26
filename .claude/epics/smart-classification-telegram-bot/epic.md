@@ -2,10 +2,10 @@
 name: smart-classification-telegram-bot
 status: backlog
 created: 2026-07-25T23:45:20Z
-updated: 2026-07-26T03:32:21Z
+updated: 2026-07-26T04:12:24Z
 progress: 0%
 prd: .claude/prds/smart-classification-telegram-bot.md
-github:
+github: https://github.com/PsyTaktikScout/tg_bot_crm2/issues/1
 ---
 
 # Epic: Smart Classification Telegram Bot
@@ -315,6 +315,24 @@ User Message
 - TC5: Приветствие без запроса → корректная презентация бота
 - TC6: Модуль можно скопировать, переименовать, изменить config.yaml — подхватится при рестарте
 - TC7: `docker compose up` запускает бота без дополнительных действий
+
+## Tasks Created
+
+- [ ] #4 — Project Scaffolding & Standards (parallel: true)
+- [ ] #2 — LLM Client Module (parallel: true)
+- [ ] #3 — Module Loader (parallel: true)
+- [ ] #5 — Conversation Engine 7-Step Cycle (parallel: false)
+- [ ] #7 — Greeting Module (parallel: true)
+- [ ] #8 — Sales Module (parallel: true)
+- [ ] #9 — Stripe Integration (parallel: true)
+- [ ] #10 — Google Sheets Integration (parallel: true)
+- [ ] #11 — Integration Tests & Demo (parallel: false)
+- [ ] #6 — Docker Setup (parallel: true)
+
+Total tasks: 10
+Parallel tasks: 8
+Sequential tasks: 2
+Estimated total effort: 45-55 hours
 
 ## Estimated Effort
 
