@@ -1,0 +1,13 @@
+name: greeting
+priority: 0
+max_validation_attempts: 2
+tasks:
+  - id: presentation
+    name: Презентация компании
+    required_fields:
+      - name: client_name
+        description: Имя клиента
+        ask: "Как к вам обращаться?"
+      - name: contact_preference
+        description: Предпочтительный способ связи
+        ask: "Как вам удобнее получать информацию?"

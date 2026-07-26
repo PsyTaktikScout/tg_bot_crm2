@@ -1,0 +1,28 @@
+name: sales
+priority: 10
+max_validation_attempts: 3
+tasks:
+  - id: send_quote
+    name: Отправить коммерческое предложение
+    required_fields:
+      - name: client_name
+        description: Имя клиента
+        ask: "Как к вам обращаться?"
+      - name: email
+        description: Email для отправки КП
+        ask: "На какой email отправить предложение?"
+      - name: product_interest
+        description: Что интересует
+        ask: "Какой товар или услугу вы ищете?"
+  - id: schedule_consultation
+    name: Назначить консультацию
+    required_fields:
+      - name: client_name
+        description: Имя клиента
+        ask: "Как к вам обращаться?"
+      - name: phone
+        description: Номер телефона
+        ask: "Оставьте ваш номер телефона"
+      - name: preferred_time
+        description: Удобное время
+        ask: "Когда вам удобно?"

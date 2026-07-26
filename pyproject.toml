@@ -39,6 +39,7 @@ ignore = [
     "EM101", "EM102",  # string literals in raises
     "S101",  # asserts in tests
     "RUF001",  # ambiguous char in Cyrillic text
+    "TRY003",  # exception message outside class
 ]
 
 [tool.ruff.format]
