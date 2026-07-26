@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/.claude
+      - logs:/app/logs
+
+volumes:
+  logs:
