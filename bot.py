@@ -106,11 +106,12 @@ def main() -> None:
     company_info = build_company_info(settings)
 
     modules = load_modules("modules")
-    engine = ConversationEngine(registry=modules, llm=llm, company_info=company_info)
+    engine = ConversationEngine(
+        registry=modules, llm=llm, company_info=company_info,
+        stripe_client=stripe_client, sheets_client=sheets_client,
+    )
 
     dp["engine"] = engine
-    dp["stripe_client"] = stripe_client
-    dp["sheets_client"] = sheets_client
 
     dp.startup.register(lambda: log.info("bot.started"))
     dp.shutdown.register(lambda: log.info("bot.stopped"))

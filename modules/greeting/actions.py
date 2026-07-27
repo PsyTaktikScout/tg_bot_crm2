@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 log = structlog.get_logger()
 
 
-def save_contact(sheets: SheetsClient, name: str, preference: str = "") -> str:
+def presentation(sheets: SheetsClient, name: str, preference: str = "") -> str:
     row = [datetime.now(timezone.utc).isoformat(), name, preference, "telegram_bot"]
     try:
         sheets.append_row("Contacts", row)

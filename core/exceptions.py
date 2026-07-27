@@ -16,3 +16,11 @@ class ConfigError(BotError):
 
 class ModuleError(BotError):
     """Raised when a module fails to load or execute."""
+
+
+class StripeError(ActionError):
+    """Raised when a Stripe API call fails."""
+
+
+class SheetsError(ActionError):
+    """Raised when a Google Sheets API call fails."""

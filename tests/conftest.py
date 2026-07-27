@@ -66,11 +66,13 @@ def modules():
 
 
 @pytest.fixture
-def engine(modules, mock_llm_client, company_info):
+def engine(modules, mock_llm_client, company_info, mock_stripe_client, mock_sheets_client):
     return ConversationEngine(
         registry=modules,
         llm=mock_llm_client,
         company_info=company_info,
+        stripe_client=mock_stripe_client,
+        sheets_client=mock_sheets_client,
     )
 
 

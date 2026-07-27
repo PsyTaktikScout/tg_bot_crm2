@@ -8,7 +8,7 @@ from google.auth.transport.requests import Request as AuthRequest
 from google.oauth2.service_account import Credentials
 from googleapiclient.discovery import build
 
-from core.exceptions import ActionError
+from core.exceptions import SheetsError
 
 log = structlog.get_logger()
 
@@ -54,7 +54,7 @@ class SheetsClient:
             log.info("sheets.row.appended", sheet=sheet_name, row=row)
         except Exception as e:
             log.exception("sheets.append_row.failed", sheet=sheet_name)
-            raise ActionError("Sheets append failed") from e
+            raise SheetsError("Sheets append failed") from e
 
     def read_rows(self, sheet_name: str, range_str: str) -> list[list[str]]:
         if self._service is None:
@@ -69,4 +69,4 @@ class SheetsClient:
             return cast("list[list[str]]", result.get("values", []))
         except Exception as e:
             log.exception("sheets.read_rows.failed", sheet=sheet_name)
-            raise ActionError("Sheets read failed") from e
+            raise SheetsError("Sheets read failed") from e

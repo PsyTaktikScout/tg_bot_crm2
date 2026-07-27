@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import inspect
 import json
 from typing import TYPE_CHECKING, Any, cast
 
 if TYPE_CHECKING:
     from core.loader import ModuleRegistry
     from core.visualizer import Visualizer
+    from integrations.google_sheets.client import SheetsClient
+    from integrations.stripe.client import StripeClient
     from llm.client import LLMClient
 
 import structlog
@@ -35,10 +38,14 @@ class ConversationEngine:
         registry: ModuleRegistry,
         llm: LLMClient,
         company_info: CompanyInfo,
+        stripe_client: StripeClient | None = None,
+        sheets_client: SheetsClient | None = None,
     ) -> None:
         self._registry = registry
         self._llm = llm
         self._company_info = company_info
+        self._stripe = stripe_client
+        self._sheets = sheets_client
 
     def build_company_block_list(self) -> str:
         blocks = []
@@ -176,7 +183,13 @@ class ConversationEngine:
         if action_func:
             try:
                 if callable(action_func):
-                    result = action_func(**fields)
+                    extra: dict[str, object] = {}
+                    sig = inspect.signature(action_func)
+                    if "stripe" in sig.parameters:
+                        extra["stripe"] = self._stripe
+                    if "sheets" in sig.parameters:
+                        extra["sheets"] = self._sheets
+                    result = action_func(**fields, **extra)
                     return str(result)
             except Exception:
                 log.exception("action.failed", module=module.name, task=task_id)

@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 log = structlog.get_logger()
 
 
-def send_stripe_payment_link(
+def send_quote(
     stripe: StripeClient, client_name: str, email: str, product_interest: str,
 ) -> str:
     try:

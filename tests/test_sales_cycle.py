@@ -28,22 +28,30 @@ async def test_sales_classification(mock_llm_client, engine, context, mock_visua
 
 
 @pytest.mark.asyncio
-async def test_sales_full_cycle(mock_llm_client, engine, mock_visualizer):
+async def test_sales_full_cycle(
+    mock_llm_client, engine, mock_stripe_client, mock_visualizer,
+):
     context = DialogContext(user_id=123)
 
     mock_llm_client.chat_json.return_value = {
         "language": "русский",
         "active_block": "sales",
         "tasks": ["send_quote"],
-        "filled_fields": {"product_interest": "консультация"},
+        "filled_fields": {
+            "product_interest": "консультация",
+            "client_name": "Иван",
+            "email": "ivan@test.com",
+        },
         "client_info": "клиент хочет консультацию",
     }
     mock_llm_client.chat.return_value.content = "Введите ваше имя и email для отправки предложения."
 
     message, _ = await engine.run_cycle(
-        "Хочу консультацию", context, mock_visualizer,
+        "Хочу консультацию, меня зовут Иван, email ivan@test.com",
+        context, mock_visualizer,
     )
     assert "имя" in message.lower() or "email" in message.lower()
+    mock_stripe_client.create_payment_link.assert_called_once()
 
 
 @pytest.mark.asyncio

@@ -5,7 +5,7 @@ from typing import Any
 import stripe
 import structlog
 
-from core.exceptions import ActionError
+from core.exceptions import StripeError
 
 log = structlog.get_logger()
 
@@ -20,8 +20,24 @@ class StripeClient:
         self._stripe = stripe
 
     def create_payment_link(self, amount: int, currency: str, description: str) -> str:
-        intent = self.create_payment_intent(amount, currency, {"description": description})
-        return str(intent["url"])
+        try:
+            session = self._stripe.checkout.Session.create(
+                line_items=[{
+                    "price_data": {
+                        "currency": currency,
+                        "product_data": {"name": description},
+                        "unit_amount": amount,
+                    },
+                    "quantity": 1,
+                }],
+                mode="payment",
+                success_url="https://example.com/success",
+                cancel_url="https://example.com/cancel",
+            )
+            return str(session.url)
+        except Exception as e:
+            log.exception("stripe.payment_link.failed", amount=amount, currency=currency)
+            raise StripeError("Stripe payment link creation failed") from e
 
     def create_payment_intent(
         self, amount: int, currency: str, metadata: dict[str, Any] | None = None,
@@ -40,4 +56,4 @@ class StripeClient:
             }
         except Exception as e:
             log.exception("stripe.payment_intent.failed", amount=amount, currency=currency)
-            raise ActionError("Stripe payment failed") from e
+            raise StripeError("Stripe payment failed") from e
