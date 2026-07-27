@@ -13,6 +13,9 @@ log = structlog.get_logger()
 HTTP_STATUS_SERVER_ERROR = 500
 
 
+CHAT_COMPLETIONS_PATH = "/chat/completions"
+
+
 class LLMClient:
     def __init__(self, api_key: str, base_url: str, model: str) -> None:
         self.api_key = api_key
@@ -108,7 +111,7 @@ class LLMClient:
 
     async def _post_impl(self, payload: dict[str, object]) -> httpx.Response:
         try:
-            response = await self._client.post("/v1/chat/completions", json=payload)
+            response = await self._client.post(CHAT_COMPLETIONS_PATH, json=payload)
         except httpx.TimeoutException:
             log.exception("llm.timeout")
             raise
@@ -116,7 +119,7 @@ class LLMClient:
         if response.status_code >= HTTP_STATUS_SERVER_ERROR:
             log.warning("llm.server_error.retry", status=response.status_code)
             try:
-                response = await self._client.post("/v1/chat/completions", json=payload)
+                response = await self._client.post(CHAT_COMPLETIONS_PATH, json=payload)
             except httpx.TimeoutException:
                 log.exception("llm.timeout.retry")
                 raise

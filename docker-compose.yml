@@ -1,12 +1,20 @@
 services:
   bot:
     build: .
+    environment:
+      - PYTHONUNBUFFERED=1
     env_file:
       - .env
     volumes:
       - .:/app
       - /app/.claude
       - logs:/app/logs
+    develop:
+      watch:
+        - action: rebuild
+          path: pyproject.toml
+        - action: rebuild
+          path: Dockerfile
 
 volumes:
   logs:

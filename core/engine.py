@@ -122,6 +122,7 @@ class ConversationEngine:
             ]
 
             raw = await self._llm.chat_json(messages)
+            log.info("router.raw_response", raw=json.dumps(raw, ensure_ascii=False))
             result = RouterResult(
                 language=cast("str", raw.get("language", "")),
                 active_block=cast("str", raw.get("active_block", "")),
