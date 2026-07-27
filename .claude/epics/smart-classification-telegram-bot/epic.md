@@ -1,6 +1,6 @@
 ---
 name: smart-classification-telegram-bot
-status: backlog
+status: in-progress
 created: 2026-07-25T23:45:20Z
 updated: 2026-07-26T04:12:24Z
 progress: 0%
